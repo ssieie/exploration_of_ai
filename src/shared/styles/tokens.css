@@ -1,0 +1,42 @@
+:root {
+  /* Typography */
+  --sans: 'DM Sans', 'Noto Serif SC', sans-serif;
+  --serif: 'Noto Serif SC', serif;
+  --mono: 'DM Mono', monospace;
+
+  /* Color Palette */
+  --ink: #26332d;
+  --ink-soft: #49564d;
+  --muted: #88918a;
+  --muted-light: #9ba49c;
+  --paper: #f5f5f1;
+  --surface: #fbfbf8;
+  --surface-alt: #fafaf7;
+  --line: #e7e8e1;
+  --line-strong: #cfd9cc;
+  --green: #4d735c;
+  --green-solid: #506f59;
+  --green-hover: #3f604a;
+  --green-active-bg: #edf2eb;
+  --green-active-text: #385c43;
+  --accent-warm: #d58667;
+
+  /* Elevation & Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 20px;
+  --shadow-card: 0 12px 26px #4058480c;
+  --shadow-button: 0 5px 13px #506f591a;
+  --shadow-modal: 0 24px 48px rgba(38, 51, 45, 0.14);
+
+  /* Layout */
+  --sidebar-width: 256px;
+  --topbar-height: 64px;
+  --content-max-width: 1240px;
+
+  /* Z-index layers */
+  --z-sidebar: 5;
+  --z-modal: 40;
+  --z-toast: 60;
+}
