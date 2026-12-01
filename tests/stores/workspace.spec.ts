@@ -10,7 +10,7 @@ describe('useWorkspaceStore', () => {
 
   it('filters demos by search query and category and resets cleanly', () => {
     const store = useWorkspaceStore()
-    expect(store.filteredDemos).toHaveLength(5)
+    expect(store.filteredDemos).toHaveLength(6)
 
     store.setSearchQuery('字体')
     expect(store.filteredDemos.map((d) => d.id)).toEqual(['type-specimen'])
@@ -21,7 +21,7 @@ describe('useWorkspaceStore', () => {
     store.resetFilters()
     expect(store.searchQuery).toBe('')
     expect(store.selectedCategory).toBe('all')
-    expect(store.filteredDemos).toHaveLength(5)
+    expect(store.filteredDemos).toHaveLength(6)
   })
 
   it('records recent demo visits and persists to localStorage', () => {

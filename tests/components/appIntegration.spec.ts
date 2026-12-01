@@ -27,7 +27,7 @@ describe('Application routing and components', () => {
     const { wrapper } = await mountAppAt('/')
 
     expect(wrapper.text()).toContain('把灵感，做出来。')
-    expect(wrapper.findAll('.demo-card')).toHaveLength(5)
+    expect(wrapper.findAll('.demo-card')).toHaveLength(6)
 
     const searchInput = wrapper.find('input[aria-label="搜索 demo"]')
     await searchInput.setValue('轻盈运动')
@@ -74,6 +74,18 @@ describe('Application routing and components', () => {
 
     expect(wrapper.text()).toContain('浮屿秘境')
     expect(wrapper.text()).toContain('实验 05')
+    expect(wrapper.text()).toContain('WebGL 3D 视口不可用')
+  })
+
+  it('mounts the Pelican Beach Cyclist 3D studio gracefully when WebGL is unavailable', async () => {
+    const { wrapper } = await mountAppAt('/demos/pelican-beach')
+
+    await vi.waitFor(() => {
+      expect(wrapper.text()).toContain('叮铃挥翅')
+    })
+
+    expect(wrapper.text()).toContain('海岸鹈鹕单车手')
+    expect(wrapper.text()).toContain('实验 06')
     expect(wrapper.text()).toContain('WebGL 3D 视口不可用')
   })
 

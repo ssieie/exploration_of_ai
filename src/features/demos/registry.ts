@@ -78,6 +78,25 @@ export const builtinDemos: readonly DemoModule[] = [
     ],
     component: () => import('@/features/demos/sanctuary/SanctuaryStudio.vue'),
   },
+  {
+    id: 'pelican-beach',
+    title: '海岸鹈鹕单车手',
+    description:
+      '基于 Three.js 的经典名题三维演绎：戴草帽的鹈鹕双足 IK 踩踏复古单车，沿椰林白浪海滨栈道畅快骑行。',
+    category: '三维交互',
+    number: '06',
+    icon: '☼',
+    tone: 'peach',
+    status: 'ready',
+    order: 6,
+    tags: ['threejs', 'webgl', '3d', 'pelican', 'bicycle', 'beach', 'ik', '鹈鹕', '自行车'],
+    highlights: [
+      '2-Bone 解析逆向运动学（IK）驱动双足蹼实时精准贴合旋转脚踏',
+      '雕塑感长喙喉囊、复古巡航车架、摇曳椰林与 GLSL 拍岸海浪',
+      '支持叮铃挥翅互动、涂装与草帽墨镜切换、灯塔夜景与 .GLB/.PNG 导出',
+    ],
+    component: () => import('@/features/demos/pelican/PelicanBeachStudio.vue'),
+  },
 ]
 
 export const demoRegistry = createDemoRegistry(builtinDemos)
