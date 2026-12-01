@@ -27,7 +27,7 @@ describe('Application routing and components', () => {
     const { wrapper } = await mountAppAt('/')
 
     expect(wrapper.text()).toContain('把灵感，做出来。')
-    expect(wrapper.findAll('.demo-card')).toHaveLength(4)
+    expect(wrapper.findAll('.demo-card')).toHaveLength(5)
 
     const searchInput = wrapper.find('input[aria-label="搜索 demo"]')
     await searchInput.setValue('轻盈运动')
@@ -62,6 +62,18 @@ describe('Application routing and components', () => {
 
     expect(wrapper.text()).toContain('星轨浑仪工坊')
     expect(wrapper.text()).toContain('实验 04')
+    expect(wrapper.text()).toContain('WebGL 3D 视口不可用')
+  })
+
+  it('mounts the Sky Sanctuary 3D biome studio gracefully when WebGL is unavailable', async () => {
+    const { wrapper } = await mountAppAt('/demos/sky-sanctuary')
+
+    await vi.waitFor(() => {
+      expect(wrapper.text()).toContain('浮屿秘境生态沙盘')
+    })
+
+    expect(wrapper.text()).toContain('浮屿秘境')
+    expect(wrapper.text()).toContain('实验 05')
     expect(wrapper.text()).toContain('WebGL 3D 视口不可用')
   })
 

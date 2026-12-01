@@ -59,6 +59,25 @@ export const builtinDemos: readonly DemoModule[] = [
     ],
     component: () => import('@/features/demos/astrolabe/AstrolabeStudio.vue'),
   },
+  {
+    id: 'sky-sanctuary',
+    title: '浮屿秘境',
+    description:
+      '基于 Three.js 的程序化浮空岛屿生态沙盘，集分形地形、动态飞瀑、24 小时天光与风场植被于一体。',
+    category: '三维交互',
+    number: '05',
+    icon: '◈',
+    tone: 'lime',
+    status: 'ready',
+    order: 5,
+    tags: ['threejs', 'webgl', '3d', 'island', 'water', 'glsl', 'atmosphere', '浮空岛'],
+    highlights: [
+      'fBm 分形地形表层与非索引切面玄武岩底脊水密拼接',
+      'GLSL 实时动态水面（点击激波）、悬崖飞瀑、水雾与夜间流萤',
+      '24 小时动态太阳轨、自动点亮木亭灯火与 .GLB/.PNG 导出',
+    ],
+    component: () => import('@/features/demos/sanctuary/SanctuaryStudio.vue'),
+  },
 ]
 
 export const demoRegistry = createDemoRegistry(builtinDemos)
