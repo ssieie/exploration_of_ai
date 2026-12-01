@@ -13,9 +13,10 @@ function openDemo(id: string) {
 }
 
 function exploreFirstDemo() {
-  const first = store.allDemos[0]
-  if (first) {
-    openDemo(first.id)
+  const ready = store.allDemos.find((demo) => demo.status === 'ready')
+  const target = ready ?? store.allDemos[0]
+  if (target) {
+    openDemo(target.id)
   }
 }
 </script>

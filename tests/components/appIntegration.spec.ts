@@ -2,7 +2,7 @@ import { defineComponent, h } from 'vue'
 import { createPinia } from 'pinia'
 import { createMemoryHistory } from 'vue-router'
 import { mount, flushPromises } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from '@/app/App.vue'
 import { createAppRouter } from '@/router'
 import ErrorBoundary from '@/shared/components/ErrorBoundary.vue'
@@ -27,7 +27,7 @@ describe('Application routing and components', () => {
     const { wrapper } = await mountAppAt('/')
 
     expect(wrapper.text()).toContain('把灵感，做出来。')
-    expect(wrapper.findAll('.demo-card')).toHaveLength(3)
+    expect(wrapper.findAll('.demo-card')).toHaveLength(4)
 
     const searchInput = wrapper.find('input[aria-label="搜索 demo"]')
     await searchInput.setValue('轻盈运动')
@@ -51,6 +51,18 @@ describe('Application routing and components', () => {
     const direct = await mountAppAt('/demos/unknown-entry')
     expect(direct.router.currentRoute.value.name).toBe('not-found')
     expect(direct.wrapper.text()).toContain('ERROR 404')
+  })
+
+  it('mounts the Three.js astrolabe studio gracefully when WebGL is unavailable', async () => {
+    const { wrapper } = await mountAppAt('/demos/celestial-astrolabe')
+
+    await vi.waitFor(() => {
+      expect(wrapper.text()).toContain('星轨浑仪参数化建模台')
+    })
+
+    expect(wrapper.text()).toContain('星轨浑仪工坊')
+    expect(wrapper.text()).toContain('实验 04')
+    expect(wrapper.text()).toContain('WebGL 3D 视口不可用')
   })
 
   it('isolates child component errors inside ErrorBoundary', async () => {

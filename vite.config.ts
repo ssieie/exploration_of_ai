@@ -28,11 +28,12 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'es2022',
       sourcemap: !isProd || env.VITE_ENABLE_DEVTOOLS === 'true',
-      chunkSizeWarningLimit: 500,
+      chunkSizeWarningLimit: 750,
       rollupOptions: {
         output: {
           manualChunks: {
             'vue-core': ['vue', 'vue-router', 'pinia'],
+            'three-core': ['three'],
           },
         },
       },
